@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/line-number-cleaner/',
+    base: './', // Makes built assets portable (perfect for GitHub Pages subfolders and NAS static directories)
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

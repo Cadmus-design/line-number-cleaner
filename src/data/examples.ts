@@ -113,3 +113,103 @@ Today (6/2 二)
 - Validate multi-contract logic in SQL queries for the June 15th Genie milestone.`
   }
 ];
+
+export const PRESET_TSV_EXAMPLES: PresetExample[] = [
+  {
+    title: '使用者名單 (TSV Tab 分隔)',
+    description: '標準 TSV 格式帶有表頭與多種資料類型',
+    text: `id\tname\trole\temail\tactive\tcredit
+1001\tAlice Chen\tAdmin\talice@company.io\ttrue\t8500
+1002\tBob Lin\tEngineer\tbob@company.io\ttrue\t6200
+1003\tCarol Wang\tDesigner\tcarol@company.io\tfalse\t4100
+1004\tDavid Hsieh\tProduct Manager\tdavid@company.io\ttrue\t7300`
+  },
+  {
+    title: '電商庫存清單 (CSV 逗號分隔)',
+    description: '逗號分隔含引號與數字格式',
+    text: `sku,title,category,price,in_stock,rating
+"SKU-A101","MacBook Pro 16\\" M3 Max","Laptops",3499.99,true,4.9
+"SKU-B202","Dell UltraSharp 32\\" 4K Monitor","Displays",899.00,true,4.7
+"SKU-C303","Logitech MX Master 3S","Peripherals",99.95,false,4.8`
+  },
+  {
+    title: '伺服器端點設定 (含巢狀 JSON 字串)',
+    description: 'TSV 欄位中直接嵌入 JSON 物件',
+    text: `service\tregion\tport\tmetadata
+auth-service\tus-central1\t8080\t{"protocol":"https","replicas":3}
+billing-service\tasia-east1\t8081\t{"protocol":"grpc","replicas":2}
+gateway\teu-west1\t443\t{"protocol":"http/2","rate_limit":1000}`
+  }
+];
+
+export const PRESET_JSON_EXAMPLES: PresetExample[] = [
+  {
+    title: 'API 響應資料 (Nested User Profile)',
+    description: '含有巢狀物件、陣列、多態數據結構',
+    text: `{
+  "status": "success",
+  "code": 200,
+  "data": {
+    "user": {
+      "id": "usr_99812",
+      "username": "cadmus_dev",
+      "email": "cadmus@studio.dev",
+      "profile": {
+        "displayName": "Cadmus Design",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/example",
+        "bio": "Full-stack developer & toolmaker",
+        "website": "https://github.com/Cadmus-design"
+      },
+      "roles": ["developer", "maintainer", "admin"],
+      "settings": {
+        "theme": "dark",
+        "notifications": {
+          "email": true,
+          "slack": false,
+          "push": true
+        },
+        "quota": 1000000
+      },
+      "verified": true,
+      "lastLogin": "2026-11-03T03:50:00Z"
+    }
+  },
+  "timestamp": 1793677800000
+}`
+  },
+  {
+    title: '未格式化單行壓縮 JSON (Minified)',
+    description: '緊湊單行 JSON，適合測試一鍵美化排版',
+    text: `{"app":"codestripper","version":"1.5.0","tools":[{"id":"cli-stripper","name":"CLI 程式行號清除","enabled":true},{"id":"text-purifier","name":"AI 文字空白淨化","enabled":true},{"id":"tsv-to-json","name":"TSV -> JSON","enabled":true},{"id":"json-beautifier","name":"JSON 美化","enabled":true}],"settings":{"theme":"dark","autoCopy":true,"storage":"localStorage"}}`
+  },
+  {
+    title: '商品訂單清單 (Complex Arrays)',
+    description: '陣列中多項訂單與詳細項目',
+    text: `{
+  "orders": [
+    {
+      "orderId": "ORD-2026-001",
+      "customer": "Sarah Jenkins",
+      "amount": 254.50,
+      "items": [
+        { "sku": "KB-WIRELESS", "name": "Mechanical Keyboard", "qty": 1, "price": 189.50 },
+        { "sku": "MP-XL", "name": "Desk Mat XL", "qty": 1, "price": 65.00 }
+      ],
+      "paid": true,
+      "notes": null
+    },
+    {
+      "orderId": "ORD-2026-002",
+      "customer": "Michael Chang",
+      "amount": 89.00,
+      "items": [
+        { "sku": "CBL-TB4", "name": "Thunderbolt 4 Cable 2m", "qty": 1, "price": 89.00 }
+      ],
+      "paid": false,
+      "notes": "Urgent delivery requested"
+    }
+  ],
+  "totalCount": 2
+}`
+  }
+];

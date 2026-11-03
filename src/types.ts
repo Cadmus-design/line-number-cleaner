@@ -25,11 +25,24 @@ export interface TextPurifierSettings {
   newlineMode?: 'enter' | 'shiftEnter' | 'doubleEnter'; // Newline copy mode: 'enter' (hard return), 'shiftEnter' (soft return), 'doubleEnter' (double newlines / Blinko)
 }
 
+export interface TsvConverterSettings {
+  delimiter: 'tab' | 'comma' | 'auto';
+  hasHeader: boolean;
+  parseTypes: boolean;
+  autoCopy: boolean;
+}
+
+export interface JsonBeautifierSettings {
+  indentType: '2' | '4' | 'tab' | 'compact';
+  sortKeys: boolean;
+  viewMode: 'code' | 'tree';
+}
+
 export interface HistoryItem {
   id: string;
   timestamp: number;
   originalText: string;
   cleanedText: string;
-  detectedPattern: string; // or 'Text Purify'
-  mode: 'code' | 'text';
+  detectedPattern: string; // or 'Text Purify', 'TSV -> JSON', 'JSON Beautifier'
+  mode: 'code' | 'text' | 'tsv' | 'json';
 }
