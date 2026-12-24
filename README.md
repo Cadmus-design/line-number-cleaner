@@ -1,3 +1,5 @@
+> **已移到 [cli-paste](https://github.com/Cadmus-design/cli-paste)**，線上使用：<https://cadmus-design.github.io/cli-paste/>。這個 repo 不再維護。
+
 # CODESTRIPPER v1.5 - Gemini Tool Suite
 
 > 本地端 4 合 1 開發者工具箱：CLI 程式代碼行號清除、AI 文字空白排版淨化、TSV/CSV 轉 JSON，以及全新加入的 **JSON Beautifier (語法高亮與可摺疊樹狀圖檢視器)**。
